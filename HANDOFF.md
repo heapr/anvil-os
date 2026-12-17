@@ -34,6 +34,9 @@ Scripts have only had a syntax check (bash -n). None is confirmed to work.
 3. Add a GitHub Actions workflow that builds the ISO (not written yet).
 4. Test the ISO, including installing it, in an empty VM.
 
+## Untested
+See TESTING.md for the checklist of everything that has not been run on a real system.
+
 ## Known gaps
 - Lock screen with big clock is not built; "Search apps" box is only a menu button.
 - Steam taskbar button only finds the system-wide install, not the welcome screen's per-user one.
