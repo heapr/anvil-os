@@ -44,3 +44,11 @@ Tick each box once you have checked it in a VM, or on real hardware where noted.
 - [ ] Lock screen with the big clock
 - [ ] A real "Search apps" box
 - [ ] Minecraft Java install
+
+## Anvil base (anvil-base/, Buildroot)
+- [ ] build-base.yml finishes (first run is slow, 1 to 2 hours; config symbols were checked against Buildroot 2025.02 but nothing was built)
+- [ ] The QEMU smoke test passes ("Startup finished" appears in the boot log)
+- [ ] The ISO boots in VirtualBox and shows a login on tty1 (root / anvil)
+- [ ] `cat /etc/os-release` says Anvil OS
+- [ ] Keyboard, mouse, network (DHCP) work in VirtualBox
+- [ ] Not built yet: package manager, Mesa/graphics, desktop shell, Flatpak, installer, EFI boot

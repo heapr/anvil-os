@@ -1,0 +1,2 @@
+name: ANVIL
+desc: Anvil OS base system (glibc, Linux kernel, systemd)

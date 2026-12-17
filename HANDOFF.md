@@ -34,6 +34,13 @@ Scripts have only had a syntax check (bash -n). None is confirmed to work.
 3. Add a GitHub Actions workflow that builds the ISO (not written yet).
 4. Test the ISO, including installing it, in an empty VM.
 
+## Anvil base (own distro track)
+Goal changed: a from-scratch distro on the Linux kernel, staying glibc compatible (decided 2026-12-18).
+`anvil-base/` is a Buildroot external tree: glibc, Linux kernel, systemd, Anvil branding, built as a
+BIOS-bootable live ISO. Built and boot-tested in QEMU by .github/workflows/build-base.yml.
+Stage 1 only: it boots to a login on tty1 (root / anvil, dev only). Not yet: package manager, graphics, desktop, Flatpak, installer.
+The Debian-based scripts above stay as the working version meanwhile.
+
 ## Untested
 See TESTING.md for the checklist of everything that has not been run on a real system.
 
