@@ -1,0 +1,54 @@
+name: Build ISO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          shellcheck -S warning ./*.sh updates/*.sh
+
+  build:
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      # live-build on Ubuntu is an old fork that does not know trixie, so build
+      # inside a Debian 13 container. --privileged is needed for chroot and mounts.
+      - name: Build ISO in a Debian 13 container
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD":/work -w /work \
+            debian:trixie \
+            bash build-iso.sh "https://github.com/${{ github.repository }}.git"
+
+      - name: Check the ISO exists
+        run: |
+          ls -lh anvil-os.iso
+          file anvil-os.iso
+
+      - name: Checksum
+        run: sha256sum anvil-os.iso | tee anvil-os.iso.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anvil-os-iso
+          path: |
+            anvil-os.iso
+            anvil-os.iso.sha256
+          retention-days: 14
+          if-no-files-found: error
