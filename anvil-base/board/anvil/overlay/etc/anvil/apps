@@ -1,0 +1,8 @@
+# Launcher entries: Name=command. Super+D opens this list; any other command can be typed too.
+Terminal=foot
+Files=foot -e mc
+Editor=foot -e nano
+System monitor=foot -e htop
+Network=foot -e sh -c 'ip -br addr; echo; read -r _'
+Git=foot -e bash -lc 'git status || bash'
+Welcome=foot -e anvil-welcome

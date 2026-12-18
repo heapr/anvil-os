@@ -1,0 +1,4 @@
+# username uid group gid password home shell groups comment
+- - input -1 - - - - -
+- - render -1 - - - - -
+anvil 1000 anvil 1000 =anvil /home/anvil /bin/bash video,audio,input,render,seat Anvil user

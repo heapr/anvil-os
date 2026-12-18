@@ -44,3 +44,18 @@ Tick each box once you have checked it in a VM, or on real hardware where noted.
 - [ ] Lock screen with the big clock
 - [ ] A real "Search apps" box
 - [ ] Minecraft Java install
+
+## Anvil base (anvil-base/, Buildroot)
+Checked here: every setting in the defconfig is accepted by Buildroot 2025.02 (a script compared the requested settings with what Buildroot kept). The provenance check passed on fake trees and failed correctly on Debian parts. Group setup in `users.table` parsed. Nothing was built.
+- [ ] build-base.yml finishes (first run is slow, a few hours; Mesa, sway and systemd are built from source)
+- [ ] "Prove it is not a repackaged Debian" passes on the real build output
+- [ ] The QEMU boot checks pass ("Startup finished", then "anvil-session: sway is up")
+- [ ] The ISO boots in VirtualBox and the desktop appears on its own
+- [ ] Sway starts with software rendering (WLR_RENDERER=pixman). If it fails, look at boot.log, then try /etc/anvil/session.env
+- [ ] The `anvil` user exists with password `anvil` (the password hashing step could not run here)
+- [ ] Keyboard, mouse and DHCP network work in VirtualBox
+- [ ] Super+D opens the launcher and each entry in `/etc/anvil/apps` starts
+- [ ] The bar shows network, volume and time; volume keys change PipeWire volume
+- [ ] The wallpaper and colors look like `design/screens/05-desktop-stage1.png`
+- [ ] tty2 gives a text login if the desktop fails
+- [ ] Not built yet: browser, Flatpak, installer, EFI boot, Wi-Fi, lock screen, GUI file manager, package manager
