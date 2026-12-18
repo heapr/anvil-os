@@ -1,0 +1,12 @@
+#!/bin/sh
+# Status text for the bottom bar. swaybar shows one line per update.
+while :; do
+  net=$(ip -br addr 2>/dev/null | awk '$1!="lo" && $2=="UP"{print $3; exit}')
+  [ -n "$net" ] && net="net ${net%%/*}" || net="no network"
+  vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf "vol %d%%", $2*100}')
+  [ -n "$vol" ] || vol="vol --"
+  bat=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n 1)
+  [ -n "$bat" ] && bat="bat ${bat}%  " || bat=""
+  echo "$net   $vol   ${bat}$(date '+%a %d %b  %H:%M')"
+  sleep 5
+done

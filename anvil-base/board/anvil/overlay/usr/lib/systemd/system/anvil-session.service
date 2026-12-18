@@ -1,0 +1,35 @@
+[Unit]
+Description=Anvil desktop session (sway on tty1)
+After=systemd-user-sessions.service seatd.service systemd-tmpfiles-setup.service
+Wants=seatd.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+User=anvil
+Group=anvil
+Environment=HOME=/home/anvil
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_CURRENT_DESKTOP=sway
+Environment=LIBSEAT_BACKEND=seatd
+# Software rendering works everywhere, including virtual machines without 3D
+Environment=WLR_RENDERER=pixman
+Environment=WLR_NO_HARDWARE_CURSORS=1
+EnvironmentFile=-/etc/anvil/session.env
+TTYPath=/dev/tty1
+StandardInput=tty-force
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardOutput=kmsg
+StandardError=kmsg
+ExecStartPre=/bin/echo "anvil-session: starting sway"
+ExecStart=/usr/bin/sway
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -12,3 +12,9 @@ VERSION="0.1 (stage 1)"
 HOME_URL="https://github.com/heapr/anvil-os"
 OSR
 ln -sf ../usr/lib/os-release "$TARGET_DIR/etc/os-release"
+
+# Turn on the desktop services (Buildroot does not enable services that packages install)
+WANTS="$TARGET_DIR/usr/lib/systemd/system/multi-user.target.wants"
+mkdir -p "$WANTS"
+ln -sf ../seatd.service "$WANTS/seatd.service"
+ln -sf ../anvil-session.service "$WANTS/anvil-session.service"

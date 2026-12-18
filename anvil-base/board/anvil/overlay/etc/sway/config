@@ -1,0 +1,93 @@
+# Anvil OS desktop (sway). Colors follow design/OS_Desktop_Look_Ideas-selection.pdf
+set $mod Mod4
+set $term foot
+
+font pango:Cantarell 11
+output * bg /usr/share/backgrounds/anvil.png fill
+
+default_border pixel 2
+default_floating_border pixel 2
+smart_borders on
+gaps inner 8
+gaps outer 4
+focus_follows_mouse yes
+
+#                       border   background text     indicator child_border
+client.focused          #5aaeff  #1b2330    #eef2f8  #5aaeff   #5aaeff
+client.focused_inactive #2a3446  #151b25    #9aa7bd  #2a3446   #2a3446
+client.unfocused        #2a3446  #151b25    #9aa7bd  #2a3446   #2a3446
+client.urgent           #f07178  #f07178    #0b1017  #f07178   #f07178
+
+input type:keyboard {
+    xkb_layout us
+}
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+}
+
+# Apps and windows
+bindsym $mod+Return exec $term
+bindsym $mod+d exec /usr/local/bin/anvil-launcher
+bindsym $mod+e exec $term -e mc
+bindsym $mod+q kill
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exit
+floating_modifier $mod normal
+
+# Focus and move
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Down move down
+bindsym $mod+h splith
+bindsym $mod+v splitv
+
+# Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+
+# Volume (PipeWire)
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
+bar {
+    position bottom
+    height 30
+    status_command /usr/local/bin/anvil-status
+    status_padding 6
+    font pango:Cantarell 11
+    workspace_buttons yes
+    colors {
+        background #0b1017
+        statusline #eef2f8
+        separator  #2a3446
+        focused_workspace  #5aaeff #5aaeff #0b1017
+        active_workspace   #2a3446 #1b2330 #eef2f8
+        inactive_workspace #0b1017 #0b1017 #9aa7bd
+        urgent_workspace   #f07178 #f07178 #0b1017
+    }
+}
+
+# Marker for the CI boot test; stdout of the session service goes to the kernel log
+exec echo "anvil-session: sway is up"
+# First-run help
+exec foot -e anvil-welcome

@@ -1,0 +1,14 @@
+#!/bin/sh
+cat <<'TXT'
+
+  ANVIL OS
+
+  Super+Enter   terminal            Super+D       apps / run a command
+  Super+E       files               Super+Q       close window
+  Super+1..9    workspaces          Super+F       fullscreen
+  Super+Shift+E log out (restarts the session)
+
+  Volume keys work through PipeWire. Run `anvil-welcome` to see this again.
+
+TXT
+exec bash

@@ -1,7 +1,7 @@
 name: Build Anvil base
 
 # Builds the from-scratch Anvil base (glibc + Linux kernel + systemd) with
-# Buildroot and boots the ISO in QEMU. Slow: expect 1 to 2 hours without a cache.
+# Buildroot and boots the ISO in QEMU. Slow: expect 1.5 to 3 hours without a cache (Mesa, sway and systemd are built from source).
 
 on:
   push:
@@ -20,7 +20,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
@@ -54,24 +54,36 @@ jobs:
       - name: Show images
         run: ls -lh out/images
 
+      - name: Prove it is not a repackaged Debian
+        run: bash anvil-base/board/anvil/check-provenance.sh out/target
+
       - name: Boot the ISO in QEMU
         run: |
-          set -x
           ISO=out/images/rootfs.iso9660
           test -f "$ISO"
           ACCEL=tcg; [ -w /dev/kvm ] && ACCEL=kvm
-          timeout 300 qemu-system-x86_64 -accel "$ACCEL" -m 1024 -cdrom "$ISO" -boot d \
-            -display none -serial file:boot.log -no-reboot &
+          timeout 400 qemu-system-x86_64 -accel "$ACCEL" -m 2048 -cdrom "$ISO" -boot d \
+            -vga std -display none -serial file:boot.log -no-reboot &
           QPID=$!
-          for _ in $(seq 1 150); do
-            grep -q "Startup finished" boot.log 2>/dev/null && break
+          for _ in $(seq 1 180); do
+            grep -q "anvil-session: sway is up" boot.log 2>/dev/null && break
             sleep 2
           done
+          sleep 5
           kill $QPID 2>/dev/null || true
           cat boot.log
+
+      - name: Check the system booted
+        run: |
           grep -q "Kernel panic" boot.log && { echo "FAIL: kernel panic"; exit 1; }
           grep -q "Startup finished" boot.log || { echo "FAIL: systemd did not finish starting"; exit 1; }
-          echo "PASS: Anvil base booted to multi-user"
+          echo "PASS: booted to multi-user"
+
+      - name: Check the desktop started
+        run: |
+          grep -q "anvil-session: starting sway" boot.log || { echo "FAIL: session service never ran"; exit 1; }
+          grep -q "anvil-session: sway is up" boot.log || { echo "FAIL: sway did not start (see boot.log)"; exit 1; }
+          echo "PASS: sway is running with the Anvil config"
 
       - uses: actions/upload-artifact@v4
         if: always()

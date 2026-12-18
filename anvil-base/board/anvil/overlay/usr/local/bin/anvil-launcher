@@ -1,0 +1,9 @@
+#!/bin/sh
+# Super+D: pick an app by name, or type any command.
+names=$(grep -v '^#' /etc/anvil/apps | cut -d= -f1)
+choice=$(printf '%s\n' "$names" | dmenu -i -p "Search apps" \
+  -fn "Cantarell 12" -nb '#0b1017' -nf '#eef2f8' -sb '#5aaeff' -sf '#0b1017')
+[ -n "$choice" ] || exit 0
+cmd=$(grep -F "$choice=" /etc/anvil/apps | head -n 1 | cut -d= -f2-)
+[ -n "$cmd" ] || cmd=$choice
+exec swaymsg exec -- "$cmd"
